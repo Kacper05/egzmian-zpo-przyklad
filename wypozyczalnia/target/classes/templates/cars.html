@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wolne auta</title>
+</head>
+<body>
+
+<h1>Wolne auta</h1>
+
+<form th:action="@{/cars}" method="get">
+    <label>Data od: <input type="date" name="dateFrom" th:value="${dateFrom}"></label>
+    <label>Data do: <input type="date" name="dateTo" th:value="${dateTo}"></label>
+    <button type="submit">Szukaj</button>
+</form>
+
+<table th:if="${cars != null}">
+    <thead>
+    <tr>
+        <th>Marka</th>
+        <th>Kategoria</th>
+        <th>Cena/dzień</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.brand}"></td>
+        <td th:text="${car.category}"></td>
+        <td th:text="${car.priceForDay}"></td>
+        <td>
+            <a th:href="@{/reservations/new(carId=${car.id}, dateFrom=${dateFrom}, dateTo=${dateTo})}">Rezerwuj</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

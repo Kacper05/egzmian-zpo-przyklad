@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Potwierdzenie</title>
+</head>
+<body>
+
+<h1>Rezerwacja potwierdzona!</h1>
+
+<p>Auto: <span th:text="${reservation.car.brand}"></span></p>
+<p>Termin: <span th:text="${reservation.dateFrom}"></span> → <span th:text="${reservation.dateTo}"></span></p>
+<p>Całkowity koszt: <strong th:text="${reservation.totalPrice}"></strong> zł</p>
+
+<a th:href="@{/cars}">Wróć do listy aut</a>
+
+</body>
+</html>

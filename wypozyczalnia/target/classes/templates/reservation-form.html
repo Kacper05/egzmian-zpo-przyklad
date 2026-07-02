@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezerwacja</title>
+</head>
+<body>
+
+<h1>Rezerwacja auta</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<p><strong>Szacowany koszt: <span th:text="${estimatedPrice}"></span> zł</strong></p>
+
+<form th:action="@{/reservations/new}" method="post">
+    <input type="hidden" name="carId" th:value="${carId}">
+
+    <label>Data od: <input type="date" name="dateFrom" th:value="${dateFrom}" required></label><br>
+    <label>Data do: <input type="date" name="dateTo" th:value="${dateTo}" required></label><br>
+
+    <button type="submit">Potwierdź rezerwację</button>
+</form>
+
+</body>
+</html>
